@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foco Premium Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div id="vip-modal" class="modal">
+        <div class="modal-content">
+            <span class="crown">⭐</span>
+            <h2>Limite Atingido</h2>
+            <p>Libere metas ilimitadas e categorias exclusivas agora!</p>
+            
+            <div class="pro-options">
+                <a href="https://mpago.la/28PypHz" target="_blank" class="btn-pro-grande">💎 COMPRAR MODO PRO</a>
+                <button onclick="assistirVideo()" class="btn-reward">📺 VÍDEO (20 MINUTOS PRO)</button>
+            </div>
+            <button onclick="closeVip()" class="btn-close">Voltar</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div id="ad-banner-space"></div>
+
+        <nav class="tab-menu">
+            <button onclick="switchTab('metas')" class="tab-btn active" id="btn-tab-metas">Metas</button>
+            <button onclick="switchTab('dashboard')" class="tab-btn" id="btn-tab-dash">Dash / Premium</button>
+            <button onclick="switchTab('feedback')" class="tab-btn" id="btn-tab-feedback">Feedback</button>
+        </nav>
+
+        <div id="tab-metas" class="tab-content active">
+            <header>
+                <h1>Minhas <span>Metas</span></h1>
+                <div class="progress-container"><div id="progressBar"></div></div>
+                <span id="progress-text">0% Concluído</span>
+            </header>
+            
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Sua próxima conquista...">
+                <select id="categoryInput">
+                    <option value="pessoal">👤 Pessoal</option>
+                    <option value="profissional">💼 Trabalho</option>
+                    <option value="financeiro">💰 Finanças</option>
+                    <option value="saude">💪 Saúde</option>
+                    <option value="VIP">💎 [PRO]</option>
+                </select>
+                <button onclick="addTask()" class="add-btn">+</button>
+            </div>
+            <ul id="taskList"></ul>
+        </div>
+
+        <div id="tab-dashboard" class="tab-content">
+            <h2>Estatísticas</h2>
+            <div class="stats-grid">
+                <div class="stat-card"><small>Feitas</small><p id="stat-done">0</p></div>
+                <div class="stat-card"><small>Restam</small><p id="stat-pending">0</p></div>
+            </div>
+
+            <div class="premium-section">
+                <div class="premium-box">
+                    <h3>💎 MODO PREMIUM</h3>
+                    <p>Metas ilimitadas e categorias VIP para sempre.</p>
+                    <a href="https://mpago.la/28PypHz" target="_blank" class="btn-pro-grande">COMPRAR ACESSO PRO</a>
+                </div>
+
+                <div class="apoio-box">
+                    <h3>💙 APOIAR PROJETO</h3>
+                    <p>Ajude a manter o canal e o app no ar!</p>
+                    <a href="https://mpago.la/1HwGKqt" target="_blank" class="btn-apoio-grande">FAZER UM APOIO</a>
+                </div>
+
+                <div class="reward-box-dash">
+                    <p>🎁 <strong>Teste Grátis</strong></p>
+                    <button onclick="assistirVideo()" class="btn-reward-dash">📺 VÍDEO (20 MINUTOS PRO)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-feedback" class="tab-content">
+            <h2>Feedback</h2>
+            <textarea id="feedbackText" placeholder="Dúvidas ou sugestões..." rows="5"></textarea>
+            <button onclick="sendFeedback()" class="add-btn" style="width:100%; margin-top:10px;">ENVIAR MENSAGEM</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
